@@ -6,12 +6,12 @@ const addBookMark = document.getElementById("add-btn")
 const bookmarkModal = document.querySelector(".modal-overlay")
 const closeModal = document.getElementById("close-modal")
 const cancelModal = document.getElementById("cancel-modal")
-const saveBookmark = document.getElementById("save-bookmark")
+const bookmarkForm = document.getElementById("bookmark-form")
 const bookmarkTitle = document.getElementById("bookmark-title")
 const bookmarkUrl = document.getElementById("bookmark-url")
 const bookmarkCategory = document.getElementById("bookmark-category")
-const emptyState=document.querySelector(".empty-state")
-
+const emptyState = document.querySelector(".empty-state")
+const bookmarksContainer = document.querySelector(".bookmarks-container");
 
 
 light.addEventListener("click", event => {
@@ -57,44 +57,37 @@ cancelModal.addEventListener("click", event => {
 })
 
 
-saveBookmark.addEventListener("click", event => {
+bookmarkForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    addBookmark();
+    renderBookmarks();
+    bookmarkModal.hidden = true;
+    bookmarkForm.reset();
 
 
 
-
-
- 
-    //get 
-
-    // this how to make array by or
-    
-
-    // a key name and value =>
-    //add 
-
-
-
-  
 })
 
 
 //Get  from LocalStorage
 function getBookmarks() {
-  let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+    let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
 
-return bookmarks;
+    return bookmarks;
 
- 
+
 
 }
- 
-   
- 
+
+
+
 //Save bookmarks to LocalStorage
 function saveBookmarks(bookmarks) {
 
 
-           localStorage.setItem("bookmarks",
+    localStorage.setItem("bookmarks",
         JSON.stringify(bookmarks)
 
     )
@@ -109,17 +102,56 @@ function saveBookmarks(bookmarks) {
 
 function addBookmark() {
 
-      const bookmark = {
-        title: bookmarkTitle.value,
-        url: bookmarkUrl.value,
-        category: bookmarkCategory.value
+    const title = bookmarkTitle.value.trim();
+    const url = bookmarkUrl.value.trim();
+    const category = bookmarkCategory.value;
+
+
+    //check all in
+
+    if (!title || !url || !category) {
+        alert("Please fill in all fields");
+
+        return;
 
     }
-    const bookmarks= getBookmarks()
+
+
+
+    try {
+        const parsedUrl = new URL(url)
+
+        if (parsedUrl.protocol !== "https:" &&
+            parsedUrl.protocol !== "http:") {
+            alert("Please enter a valid URL");
+            return;
+        }
+
+
+
+
+
+    } catch {
+        alert("Please enter a valid URL");
+        return;
+
+    }
+
+
+    //  bookmark object
+    const bookmark = {
+        title,
+        url,
+        category
+    };
+
+
+
+    const bookmarks = getBookmarks()
     bookmarks.push(bookmark)
-    
-saveBookmark(bookmarks)
-  
+
+    saveBookmarks(bookmarks)
+
 
 }
 
@@ -129,37 +161,74 @@ saveBookmark(bookmarks)
 
 // Display bookmarks
 function renderBookmarks() {
-const bookmarks = getBookmarks()
-          bookmarks.forEach(bookmark => {
+
+    let counter=0;
+    const bookmarks = getBookmarks()
+    document.querySelectorAll(".bookmark-card").forEach(Card =>
+        Card.remove()
+
+    )
+
+    emptyState.hidden = bookmarks.length > 0;
+
+    bookmarks.forEach(bookmark => {
+    counter++;
+        const { title, url, category } = bookmark
 
 
+        // Create
+        const Card = document.createElement("div")
+        const Title = document.createElement("h3")
+        const Link = document.createElement("a")
+        const Category = document.createElement("p")
 
-       const { title, url, category } = bookmark
+        Card.classList.add("bookmark-card");
+        Title.textContent = title;
+        Link.textContent = url;
+        Link.href = url;
+        Link.target = "_blank"
+        Link.rel = "noopener noreferrer";
+
+        Category.textContent = category;
+
+        if (category === "Work") {
+
+            Category.style.color = "#17213f";
+            Category.style.backgroundColor = "#e0e7ff";
+
+        } else if (category === "Learning") {
+
+            Category.style.color = "#166534";
+            Category.style.backgroundColor = "#dcfce7";
+
+        } else if (category === "Entertainment") {
+
+            Category.style.color = "#9d174d";
+            Category.style.backgroundColor = "#fce7f3";
+
+        }
+
+        Card.appendChild(Title)
+        Card.appendChild(Link)
+        Card.appendChild(Category)
+        bookmarksContainer.appendChild(Card)
+
 
     });
 
-    if(title.value===null){
 
 
 
-        throw Error("its empty")
 
-    }else{
 
-        emptyState.display="noun"
 
-    }
-
-    const sTitle= document.createElement("")
-
-sTitle.appendChild=
-sTitle.add
 
 }
 
 
 
-
+// Display saved bookmarks when page loads
+renderBookmarks();
 
 
 
