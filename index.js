@@ -10,6 +10,7 @@ const bookmarkForm = document.getElementById("bookmark-form")
 const bookmarkTitle = document.getElementById("bookmark-title")
 const bookmarkUrl = document.getElementById("bookmark-url")
 const bookmarkCategory = document.getElementById("bookmark-category")
+const bookmarkFavorites=document.getElementById("bookmark-favorite")
 const emptyState = document.querySelector(".empty-state")
 const bookmarksContainer = document.querySelector(".bookmarks-container");
 
@@ -105,14 +106,14 @@ function addBookmark() {
     const title = bookmarkTitle.value.trim();
     const url = bookmarkUrl.value.trim();
     const category = bookmarkCategory.value;
-
+    const isFavorite=bookmarkFavorites.checked;
 
     //check all in
 
     if (!title || !url || !category) {
         alert("Please fill in all fields");
 
-        return;
+        return false;
 
     }
 
@@ -124,7 +125,7 @@ function addBookmark() {
         if (parsedUrl.protocol !== "https:" &&
             parsedUrl.protocol !== "http:") {
             alert("Please enter a valid URL");
-            return;
+            return false;
         }
 
 
@@ -140,9 +141,11 @@ function addBookmark() {
 
     //  bookmark object
     const bookmark = {
+        id:crypto.randomUUID(),
         title,
         url,
-        category
+        category,
+        isFavorite
     };
 
 
@@ -152,6 +155,7 @@ function addBookmark() {
 
     saveBookmarks(bookmarks)
 
+    return true;
 
 }
 
