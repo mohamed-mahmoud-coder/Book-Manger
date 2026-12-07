@@ -10,10 +10,10 @@ const bookmarkForm = document.getElementById("bookmark-form")
 const bookmarkTitle = document.getElementById("bookmark-title")
 const bookmarkUrl = document.getElementById("bookmark-url")
 const bookmarkCategory = document.getElementById("bookmark-category")
-const bookmarkFavorites=document.getElementById("bookmark-favorite")
+const bookmarkFavorites = document.getElementById("bookmark-favorite")
 const emptyState = document.querySelector(".empty-state")
 const bookmarksContainer = document.querySelector(".bookmarks-container");
-
+const searchInput = document.getElementById("search")
 
 light.addEventListener("click", event => {
 
@@ -62,7 +62,12 @@ bookmarkForm.addEventListener("submit", event => {
 
     event.preventDefault();
 
-    addBookmark();
+
+    const success = addBookmark();
+    if (!success)
+        return;
+
+
     renderBookmarks();
     bookmarkModal.hidden = true;
     bookmarkForm.reset();
@@ -70,6 +75,42 @@ bookmarkForm.addEventListener("submit", event => {
 
 
 })
+
+
+searchInput.addEventListener("input", event => {
+
+
+
+
+
+
+    searchBookmarks()
+})
+
+
+
+
+
+//Search
+function searchBookmarks() {
+
+
+    const SavedBookMark = getBookmarks()
+
+    const filteredBookmarks = SavedBookMark.filter(bookmark => {
+        return bookmark.title.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
+
+
+    }
+
+    )
+
+
+    renderBookmarks(filteredBookmarks)
+
+
+
+}
 
 
 //Get  from LocalStorage
@@ -106,7 +147,7 @@ function addBookmark() {
     const title = bookmarkTitle.value.trim();
     const url = bookmarkUrl.value.trim();
     const category = bookmarkCategory.value;
-    const isFavorite=bookmarkFavorites.checked;
+    const isFavorite = bookmarkFavorites.checked;
 
     //check all in
 
@@ -134,14 +175,14 @@ function addBookmark() {
 
     } catch {
         alert("Please enter a valid URL");
-        return;
+        return false;
 
     }
 
 
     //  bookmark object
     const bookmark = {
-        id:crypto.randomUUID(),
+        id: crypto.randomUUID(),
         title,
         url,
         category,
@@ -164,10 +205,13 @@ function addBookmark() {
 
 
 // Display bookmarks
-function renderBookmarks() {
+function renderBookmarks(filteredBookmarks) {
 
-    let counter=0;
-    const bookmarks = getBookmarks()
+    let counter = 0;
+    // const foo = null ?? "default string";
+    //console.log(foo);
+    // Expected output: "default string"
+    const bookmarks = filteredBookmarks ?? getBookmarks();
     document.querySelectorAll(".bookmark-card").forEach(Card =>
         Card.remove()
 
@@ -176,7 +220,7 @@ function renderBookmarks() {
     emptyState.hidden = bookmarks.length > 0;
 
     bookmarks.forEach(bookmark => {
-    counter++;
+        counter++;
         const { title, url, category } = bookmark
 
 
@@ -185,7 +229,9 @@ function renderBookmarks() {
         const Title = document.createElement("h3")
         const Link = document.createElement("a")
         const Category = document.createElement("p")
-
+        const FavoriteBtn = document.createElement("button")
+        const RemoveBtn = document.createElement("button")
+        const trashCan = document.createElement("img")
         Card.classList.add("bookmark-card");
         Title.textContent = title;
         Link.textContent = url;
@@ -211,10 +257,48 @@ function renderBookmarks() {
             Category.style.backgroundColor = "#fce7f3";
 
         }
+        // Favorite
+        FavoriteBtn.textContent = "★"
+        FavoriteBtn.style.color = bookmark.isFavorite ? "#eab308" : "#9ca3af";
+        FavoriteBtn.classList.add("favoriteBtn")
+
+        FavoriteBtn.addEventListener("click", event => {
+            const SavedBookMark=getBookmarks()
+            const selectedBookmark = SavedBookMark.find(favorite=>{
+                return favorite.id=== bookmark.id
+            }) 
+            selectedBookmark.isFavorite = !selectedBookmark.isFavorite;
+            
+            
+            saveBookmarks(SavedBookMark);
+            renderBookmarks();
+
+        }
+        )
+        //Remove
+        trashCan.src = "trash.svg"
+        trashCan.alt = "Delete"
+        RemoveBtn.appendChild(trashCan)
+        RemoveBtn.classList.add("RemoveBtn")
+
+        RemoveBtn.addEventListener("click", event => {
+            const SavedBookMark=getBookmarks()
+            const DeleteBookMark = SavedBookMark.filter(item => item.id !== bookmark.id)
+
+            saveBookmarks(DeleteBookMark);
+            renderBookmarks();
+
+        })
+
+
+
+
 
         Card.appendChild(Title)
         Card.appendChild(Link)
         Card.appendChild(Category)
+        Card.appendChild(FavoriteBtn)
+        Card.appendChild(RemoveBtn)
         bookmarksContainer.appendChild(Card)
 
 
@@ -233,6 +317,7 @@ function renderBookmarks() {
 
 // Display saved bookmarks when page loads
 renderBookmarks();
+
 
 
 
