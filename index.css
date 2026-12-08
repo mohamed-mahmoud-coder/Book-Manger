@@ -169,6 +169,15 @@ align-items: center;
   color: #ffffff;
    transform: scale(0.94);
 }
+.nav-item.active {
+    background-color: #263b79;
+    color: #ffffff;
+}
+
+.main-item.active {
+    background-color: #263b79;
+    color: #ffffff;
+}
 
 .sidebar-card {
   margin: 30px 4px;

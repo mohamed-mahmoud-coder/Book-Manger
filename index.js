@@ -14,6 +14,7 @@ const bookmarkFavorites = document.getElementById("bookmark-favorite")
 const emptyState = document.querySelector(".empty-state")
 const bookmarksContainer = document.querySelector(".bookmarks-container");
 const searchInput = document.getElementById("search")
+const filterButtons = document.querySelectorAll("[data-filter]")
 
 light.addEventListener("click", event => {
 
@@ -79,11 +80,6 @@ bookmarkForm.addEventListener("submit", event => {
 
 searchInput.addEventListener("input", event => {
 
-
-
-
-
-
     searchBookmarks()
 })
 
@@ -111,6 +107,39 @@ function searchBookmarks() {
 
 
 }
+
+filterButtons.forEach(button => {
+
+
+    button.addEventListener("click", event => {
+        const StoredData = getBookmarks()
+        let CategoryData = button.dataset.filter
+        const filteredBookmarks = StoredData.filter(data => {
+            
+            if (CategoryData === "favorites") {
+                return data.isFavorite === true
+            }else{
+
+                return data.category === CategoryData
+            }
+            
+        }
+
+        )
+        if (CategoryData === "all") {
+            renderBookmarks()
+        } else if (CategoryData === "favorites") {
+
+            renderBookmarks(filteredBookmarks)
+
+        }
+        else {
+            renderBookmarks(filteredBookmarks)
+        }
+
+    })
+
+})
 
 
 //Get  from LocalStorage
@@ -216,8 +245,27 @@ function renderBookmarks(filteredBookmarks) {
         Card.remove()
 
     )
+    // Check if there are no bookmarks
+    if (bookmarks.length === 0) {
 
-    emptyState.hidden = bookmarks.length > 0;
+        emptyState.hidden = false;
+
+        if (filteredBookmarks !== undefined) {
+
+            emptyState.textContent =
+                `No bookmarks found for "${searchInput.value.trim()}". Try another search.`;
+
+        } else {
+
+            emptyState.textContent =
+                "You haven't saved any bookmarks yet. Start by adding your first bookmark!";
+
+        }
+
+        return;
+    }
+    emptyState.hidden = true;
+
 
     bookmarks.forEach(bookmark => {
         counter++;
@@ -263,13 +311,13 @@ function renderBookmarks(filteredBookmarks) {
         FavoriteBtn.classList.add("favoriteBtn")
 
         FavoriteBtn.addEventListener("click", event => {
-            const SavedBookMark=getBookmarks()
-            const selectedBookmark = SavedBookMark.find(favorite=>{
-                return favorite.id=== bookmark.id
-            }) 
+            const SavedBookMark = getBookmarks()
+            const selectedBookmark = SavedBookMark.find(favorite => {
+                return favorite.id === bookmark.id
+            })
             selectedBookmark.isFavorite = !selectedBookmark.isFavorite;
-            
-            
+
+
             saveBookmarks(SavedBookMark);
             renderBookmarks();
 
@@ -282,7 +330,7 @@ function renderBookmarks(filteredBookmarks) {
         RemoveBtn.classList.add("RemoveBtn")
 
         RemoveBtn.addEventListener("click", event => {
-            const SavedBookMark=getBookmarks()
+            const SavedBookMark = getBookmarks()
             const DeleteBookMark = SavedBookMark.filter(item => item.id !== bookmark.id)
 
             saveBookmarks(DeleteBookMark);
