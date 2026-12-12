@@ -16,6 +16,7 @@ const bookmarksContainer = document.querySelector(".bookmarks-container");
 const searchInput = document.getElementById("search")
 const filterButtons = document.querySelectorAll("[data-filter]")
 
+
 light.addEventListener("click", event => {
 
     document.body.classList.toggle("dark");
@@ -80,7 +81,7 @@ bookmarkForm.addEventListener("submit", event => {
 
 searchInput.addEventListener("input", event => {
 
-    searchBookmarks()
+    applyFilters()
 })
 
 
@@ -88,14 +89,48 @@ searchInput.addEventListener("input", event => {
 
 
 //Search
-function searchBookmarks() {
+function applyFilters() {
 
 
     const SavedBookMark = getBookmarks()
 
     const filteredBookmarks = SavedBookMark.filter(bookmark => {
-        return bookmark.title.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
 
+        let matchesCategory
+
+        if (activeFilter === "all") {
+            matchesCategory = bookmark.isDeleted == false;
+        }
+        else if (activeFilter === "favorites") {
+            matchesCategory = bookmark.isFavorite && !bookmark.isDeleted;
+
+
+        } else if (activeFilter === "Trash") {
+            matchesCategory = bookmark.isDeleted == true;
+
+
+
+        }
+        else {
+
+            matchesCategory = bookmark.category === activeFilter && !bookmark.isDeleted;
+        }
+        let matchesSearch = bookmark.title.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
+        return matchesCategory && matchesSearch;
+
+
+        //return bookmark.title.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
+        /*
+        if(activeFilter==="all"){
+           matchesSearch =  bookmark.title.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
+        }
+        else if(activeFilter==="favorites"&&bookmark.isFavorite){
+            
+            
+        }else{
+            bookmark.category.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
+        }
+        */
 
     }
 
@@ -104,38 +139,81 @@ function searchBookmarks() {
 
     renderBookmarks(filteredBookmarks)
 
-
+    //console.log(activeFilter);
 
 }
+
+
+
+
+
+let activeFilter = "all";
+
+filterButtons.forEach(item => {
+    if (item.dataset.filter === activeFilter) {
+        item.classList.add("active");
+    }
+});
+
+
+
+
+
 
 filterButtons.forEach(button => {
 
 
     button.addEventListener("click", event => {
-        const StoredData = getBookmarks()
-        let CategoryData = button.dataset.filter
-        const filteredBookmarks = StoredData.filter(data => {
-            
-            if (CategoryData === "favorites") {
-                return data.isFavorite === true
-            }else{
 
-                return data.category === CategoryData
+        filterButtons.forEach(item => {
+
+
+            if (item.dataset.filter === button.dataset.filter) {
+                item.classList.add("active")
+
             }
-            
-        }
+            else {
 
+                item.classList.remove("active")
+
+            }
+
+
+
+        }
         )
-        if (CategoryData === "all") {
-            renderBookmarks()
-        } else if (CategoryData === "favorites") {
 
-            renderBookmarks(filteredBookmarks)
+        activeFilter = button.dataset.filter;
 
-        }
-        else {
-            renderBookmarks(filteredBookmarks)
-        }
+
+
+        applyFilters()
+        /*    const StoredData = getBookmarks()
+            let CategoryData = button.dataset.filter
+            
+            const filteredBookmarks = StoredData.filter(data => {
+    
+                if (CategoryData === "favorites") {
+                    return data.isFavorite === true
+                } else {
+    
+                    return data.category === CategoryData
+                }
+    
+            }
+    
+            )
+            if (CategoryData === "all") {
+                renderBookmarks()
+            } else if (CategoryData === "favorites") {
+    
+                renderBookmarks(filteredBookmarks)
+    
+            }
+            else {
+                renderBookmarks(filteredBookmarks)
+            }
+                */
 
     })
 
@@ -215,7 +293,8 @@ function addBookmark() {
         title,
         url,
         category,
-        isFavorite
+        isFavorite,
+        isDeleted: false
     };
 
 
@@ -307,6 +386,7 @@ function renderBookmarks(filteredBookmarks) {
         }
         // Favorite
         FavoriteBtn.textContent = "★"
+        FavoriteBtn.title = "Favorite"
         FavoriteBtn.style.color = bookmark.isFavorite ? "#eab308" : "#9ca3af";
         FavoriteBtn.classList.add("favoriteBtn")
 
@@ -319,22 +399,39 @@ function renderBookmarks(filteredBookmarks) {
 
 
             saveBookmarks(SavedBookMark);
-            renderBookmarks();
+
+            applyFilters()
 
         }
         )
         //Remove
-        trashCan.src = "trash.svg"
-        trashCan.alt = "Delete"
-        RemoveBtn.appendChild(trashCan)
-        RemoveBtn.classList.add("RemoveBtn")
+        if (activeFilter == "Trash") {
+            trashCan.src = "rotate-ccw.svg"
+            trashCan.alt = "Restore"
+            trashCan.title = "Restore"
+            RemoveBtn.appendChild(trashCan)
+            RemoveBtn.classList.add("RestoreBtn")
+
+        } else {
+            trashCan.src = "trash.svg"
+            trashCan.alt = "Delete"
+            trashCan.title = "Trash"
+            RemoveBtn.appendChild(trashCan)
+            RemoveBtn.classList.add("RemoveBtn")
+
+        }
+
 
         RemoveBtn.addEventListener("click", event => {
             const SavedBookMark = getBookmarks()
-            const DeleteBookMark = SavedBookMark.filter(item => item.id !== bookmark.id)
+            const DeleteBookMark = SavedBookMark.find(item => {
+                return item.id === bookmark.id
+            })
 
-            saveBookmarks(DeleteBookMark);
-            renderBookmarks();
+            DeleteBookMark.isDeleted = !DeleteBookMark.isDeleted
+            saveBookmarks(SavedBookMark);
+            applyFilters()
+
 
         })
 
@@ -345,7 +442,9 @@ function renderBookmarks(filteredBookmarks) {
         Card.appendChild(Title)
         Card.appendChild(Link)
         Card.appendChild(Category)
-        Card.appendChild(FavoriteBtn)
+        if (activeFilter !== "Trash") {
+            Card.appendChild(FavoriteBtn);
+        }
         Card.appendChild(RemoveBtn)
         bookmarksContainer.appendChild(Card)
 
@@ -359,12 +458,14 @@ function renderBookmarks(filteredBookmarks) {
 
 
 
+
 }
 
 
 
 // Display saved bookmarks when page loads
-renderBookmarks();
+//renderBookmarks();
+applyFilters()
 
 
 
