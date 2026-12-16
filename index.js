@@ -1,153 +1,158 @@
-const light = document.getElementById("dark-light")
-const closeSideBar = document.getElementById("close-toggle")
-const sidebar = document.querySelector(".sidebar")
-const brandToggle = document.getElementById("brand-toggle")
-const addBookMark = document.getElementById("add-btn")
-const bookmarkModal = document.querySelector(".modal-overlay")
-const closeModal = document.getElementById("close-modal")
-const cancelModal = document.getElementById("cancel-modal")
-const bookmarkForm = document.getElementById("bookmark-form")
-const bookmarkTitle = document.getElementById("bookmark-title")
-const bookmarkUrl = document.getElementById("bookmark-url")
-const bookmarkCategory = document.getElementById("bookmark-category")
-const bookmarkFavorites = document.getElementById("bookmark-favorite")
-const emptyState = document.querySelector(".empty-state")
+
+const light = document.getElementById("dark-light");
+const closeSideBar = document.getElementById("close-toggle");
+const sidebar = document.querySelector(".sidebar");
+const brandToggle = document.getElementById("brand-toggle");
+const addBookMark = document.getElementById("add-btn");
+const bookmarkModal = document.querySelector(".modal-overlay");
+const closeModal = document.getElementById("close-modal");
+const cancelModal = document.getElementById("cancel-modal");
+const bookmarkForm = document.getElementById("bookmark-form");
+const bookmarkTitle = document.getElementById("bookmark-title");
+const bookmarkUrl = document.getElementById("bookmark-url");
+const bookmarkCategory = document.getElementById("bookmark-category");
+const bookmarkFavorites = document.getElementById("bookmark-favorite");
+const emptyState = document.querySelector(".empty-state");
 const bookmarksContainer = document.querySelector(".bookmarks-container");
-const searchInput = document.getElementById("search")
-const filterButtons = document.querySelectorAll("[data-filter]")
+const searchInput = document.getElementById("search");
+const filterButtons = document.querySelectorAll("[data-filter]");
+const StatsTotal = document.querySelector(".Stats-total")
+const StatsFavorites = document.querySelector(".Stats-favorites")
+const StatsTrash = document.querySelector(".Stats-Trash")
 
 
 light.addEventListener("click", event => {
-
     document.body.classList.toggle("dark");
-
 
     if (document.body.classList.contains("dark")) {
         light.textContent = "🌙︎";
-
     } else {
         light.textContent = "🔆︎";
-
     }
-
-
-})
+});
 
 closeSideBar.addEventListener("click", event => {
     sidebar.classList.add("collapsed");
+});
 
-
-})
 brandToggle.addEventListener("click", event => {
     sidebar.classList.remove("collapsed");
-
-})
+});
 
 addBookMark.addEventListener("click", event => {
+    isEditing = false;
+    editingBookmarkId = null;
+    bookmarkForm.reset();
+    bookmarkModal.hidden = false;
+});
 
-    bookmarkModal.hidden = false
-
-})
 closeModal.addEventListener("click", event => {
+    bookmarkModal.hidden = true;
+});
 
-    bookmarkModal.hidden = true
-
-})
 cancelModal.addEventListener("click", event => {
-
-    bookmarkModal.hidden = true
-
-})
-
+    bookmarkModal.hidden = true;
+});
 
 bookmarkForm.addEventListener("submit", event => {
-
     event.preventDefault();
 
+    if (isEditing) {
+        const bookmarks = getBookmarks()
+        const selectedBookmark = bookmarks.find(item => {
+            return item.id === editingBookmarkId;
+        })
 
-    const success = addBookmark();
-    if (!success)
-        return;
+        const title = bookmarkTitle.value.trim();
+        const url = bookmarkUrl.value.trim();
+        const category = bookmarkCategory.value;
 
 
-    renderBookmarks();
-    bookmarkModal.hidden = true;
-    bookmarkForm.reset();
+        if (!title || !url || !category) {
+            alert("Please fill in all fields");
+            return false;
+        }
+
+        try {
+
+            const parsedUrl = new URL(url);
+
+            if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+                alert("Please enter a valid URL");
+                return false;
+            }
+        } catch {
+            alert("Please enter a valid URL");
+            return false;
+        }
+        selectedBookmark.title = title;
+        selectedBookmark.url = url;
+        selectedBookmark.category = category;
+        selectedBookmark.isFavorite = bookmarkFavorites.checked;
+
+
+        saveBookmarks(bookmarks)
+        bookmarkForm.reset()
+        bookmarkModal.hidden = true;
+        applyFilters();
+        isEditing = false
 
 
 
-})
 
+    } else {
+
+        const success = addBookmark();
+        if (!success) return;
+
+        applyFilters();
+        bookmarkModal.hidden = true;
+        bookmarkForm.reset();
+
+
+    }
+    
+
+
+});
 
 searchInput.addEventListener("input", event => {
-
-    applyFilters()
-})
-
+    applyFilters();
+});
 
 
-
-
-//Search
+// Search
 function applyFilters() {
-
-
-    const SavedBookMark = getBookmarks()
+    const SavedBookMark = getBookmarks();
 
     const filteredBookmarks = SavedBookMark.filter(bookmark => {
-
-        let matchesCategory
+        let matchesCategory;
 
         if (activeFilter === "all") {
             matchesCategory = bookmark.isDeleted == false;
-        }
-        else if (activeFilter === "favorites") {
+        } else if (activeFilter === "favorites") {
             matchesCategory = bookmark.isFavorite && !bookmark.isDeleted;
-
-
         } else if (activeFilter === "Trash") {
             matchesCategory = bookmark.isDeleted == true;
-
-
-
-        }
-        else {
-
+        } else {
             matchesCategory = bookmark.category === activeFilter && !bookmark.isDeleted;
         }
-        let matchesSearch = bookmark.title.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
+
+        let matchesSearch = bookmark.title.toLowerCase().includes(
+            searchInput.value.toString().toLowerCase().trim()
+        );
+
         return matchesCategory && matchesSearch;
+    });
 
-
-        //return bookmark.title.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
-        /*
-        if(activeFilter==="all"){
-           matchesSearch =  bookmark.title.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
-        }
-        else if(activeFilter==="favorites"&&bookmark.isFavorite){
-            
-            
-        }else{
-            bookmark.category.toLowerCase().includes(searchInput.value.toString().toLowerCase().trim())
-        }
-        */
-
-    }
-
-    )
-
-
-    renderBookmarks(filteredBookmarks)
-
-    //console.log(activeFilter);
+    updateStats()
+    renderBookmarks(filteredBookmarks);
 
 }
 
-
-
-
-
+let isEditing = false;
 let activeFilter = "all";
+let editingBookmarkId = null;
 
 filterButtons.forEach(item => {
     if (item.dataset.filter === activeFilter) {
@@ -155,139 +160,95 @@ filterButtons.forEach(item => {
     }
 });
 
-
-
-
-
-
 filterButtons.forEach(button => {
-
-
     button.addEventListener("click", event => {
-
         filterButtons.forEach(item => {
-
-
             if (item.dataset.filter === button.dataset.filter) {
-                item.classList.add("active")
-
+                item.classList.add("active");
+            } else {
+                item.classList.remove("active");
             }
-            else {
-
-                item.classList.remove("active")
-
-            }
-
-
-
-        }
-        )
+        });
 
         activeFilter = button.dataset.filter;
+        applyFilters();
+    });
+
+});
 
 
+function updateStats() {
 
-        applyFilters()
-        /*    const StoredData = getBookmarks()
-            let CategoryData = button.dataset.filter
-            
-            const filteredBookmarks = StoredData.filter(data => {
-    
-                if (CategoryData === "favorites") {
-                    return data.isFavorite === true
-                } else {
-    
-                    return data.category === CategoryData
-                }
-    
-            }
-    
-            )
-            if (CategoryData === "all") {
-                renderBookmarks()
-            } else if (CategoryData === "favorites") {
-    
-                renderBookmarks(filteredBookmarks)
-    
-            }
-            else {
-                renderBookmarks(filteredBookmarks)
-            }
-                */
+    const overAllBookmark = getBookmarks()
+
+    const overAllBookmarkWithOutDelete = overAllBookmark.filter(bookmark => {
+
+        return bookmark.isDeleted == false;
 
     })
+    StatsTotal.textContent = overAllBookmarkWithOutDelete.length;
 
-})
+
+    const FavoriteBookmark = overAllBookmark.filter(favorite => {
+        if (favorite.isFavorite === true && favorite.isDeleted === false) {
+            return favorite ;
+        }
+
+    });
+    StatsFavorites.textContent = FavoriteBookmark.length
+
+    const DeleteItItem= overAllBookmark.filter(bookmark=>{
+       return bookmark.isDeleted==true
+    })
+    StatsTrash.textContent = DeleteItItem.length
 
 
-//Get  from LocalStorage
+
+}
+
+
+// Get from LocalStorage
 function getBookmarks() {
     let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
-
     return bookmarks;
-
-
-
 }
 
 
-
-//Save bookmarks to LocalStorage
+// Save bookmarks to LocalStorage
 function saveBookmarks(bookmarks) {
-
-
-    localStorage.setItem("bookmarks",
+    localStorage.setItem(
+        "bookmarks",
         JSON.stringify(bookmarks)
-
-    )
-
+    );
 }
-
-
-
 
 
 // Add new bookmark
-
 function addBookmark() {
-
     const title = bookmarkTitle.value.trim();
     const url = bookmarkUrl.value.trim();
     const category = bookmarkCategory.value;
     const isFavorite = bookmarkFavorites.checked;
 
-    //check all in
-
+    // Check all in
     if (!title || !url || !category) {
         alert("Please fill in all fields");
-
         return false;
-
     }
 
-
-
     try {
-        const parsedUrl = new URL(url)
+        const parsedUrl = new URL(url);
 
-        if (parsedUrl.protocol !== "https:" &&
-            parsedUrl.protocol !== "http:") {
+        if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
             alert("Please enter a valid URL");
             return false;
         }
-
-
-
-
-
     } catch {
         alert("Please enter a valid URL");
         return false;
-
     }
 
-
-    //  bookmark object
+    // Bookmark object
     const bookmark = {
         id: crypto.randomUUID(),
         title,
@@ -297,140 +258,192 @@ function addBookmark() {
         isDeleted: false
     };
 
-
-
-    const bookmarks = getBookmarks()
-    bookmarks.push(bookmark)
-
-    saveBookmarks(bookmarks)
+    const bookmarks = getBookmarks();
+    bookmarks.push(bookmark);
+    saveBookmarks(bookmarks);
 
     return true;
-
+    
 }
-
-
-
 
 
 // Display bookmarks
 function renderBookmarks(filteredBookmarks) {
-
     let counter = 0;
-    // const foo = null ?? "default string";
-    //console.log(foo);
-    // Expected output: "default string"
     const bookmarks = filteredBookmarks ?? getBookmarks();
+
     document.querySelectorAll(".bookmark-card").forEach(Card =>
         Card.remove()
+    );
 
-    )
     // Check if there are no bookmarks
-    if (bookmarks.length === 0) {
+   
 
+    if (bookmarks.length === 0) {
         emptyState.hidden = false;
 
-        if (filteredBookmarks !== undefined) {
+        if (searchInput.value.trim() !== "") {
+    emptyState.textContent =
+        `No bookmarks found for "${searchInput.value.trim()}". Try another search.`;
+    
 
-            emptyState.textContent =
-                `No bookmarks found for "${searchInput.value.trim()}". Try another search.`;
+} else  if (activeFilter === "Trash") {
+    emptyState.textContent = "Your trash is empty";
+        
 
-        } else {
+}else if (activeFilter === "favorites") {
+    emptyState.textContent = "No favorite bookmarks yet.";
+} 
+else if ((activeFilter !== "all") ) {
+    emptyState.textContent = `No ${activeFilter} bookmarks yet.`;
+} 
 
-            emptyState.textContent =
-                "You haven't saved any bookmarks yet. Start by adding your first bookmark!";
 
-        }
+else {
+    emptyState.textContent =
+        "You haven't saved any bookmarks yet. Start by adding your first bookmark!";
+}
 
         return;
     }
-    emptyState.hidden = true;
 
+    emptyState.hidden = true;
 
     bookmarks.forEach(bookmark => {
         counter++;
-        const { title, url, category } = bookmark
+        const { title, url, category } = bookmark;
+
+        // Create elements
+        const Card = document.createElement("div");
+        const Title = document.createElement("h3");
+        const Link = document.createElement("a");
+        const Category = document.createElement("p");
+        const FavoriteBtn = document.createElement("button");
+        const RemoveBtn = document.createElement("button");
+        const trashCan = document.createElement("img");
+        const PermanentDeleteBtn = document.createElement("button");
+        const PermanentDeleteImg = document.createElement("img");
+        const EditBtn = document.createElement("button")
+        const EditImg = document.createElement("img")
 
 
-        // Create
-        const Card = document.createElement("div")
-        const Title = document.createElement("h3")
-        const Link = document.createElement("a")
-        const Category = document.createElement("p")
-        const FavoriteBtn = document.createElement("button")
-        const RemoveBtn = document.createElement("button")
-        const trashCan = document.createElement("img")
         Card.classList.add("bookmark-card");
         Title.textContent = title;
         Link.textContent = url;
         Link.href = url;
-        Link.target = "_blank"
+        Link.target = "_blank";
         Link.rel = "noopener noreferrer";
-
         Category.textContent = category;
 
         if (category === "Work") {
-
             Category.style.color = "#17213f";
             Category.style.backgroundColor = "#e0e7ff";
-
         } else if (category === "Learning") {
-
             Category.style.color = "#166534";
             Category.style.backgroundColor = "#dcfce7";
-
         } else if (category === "Entertainment") {
-
             Category.style.color = "#9d174d";
             Category.style.backgroundColor = "#fce7f3";
-
         }
+
         // Favorite
-        FavoriteBtn.textContent = "★"
-        FavoriteBtn.title = "Favorite"
+        FavoriteBtn.textContent = "★";
+        FavoriteBtn.title = "Favorite";
         FavoriteBtn.style.color = bookmark.isFavorite ? "#eab308" : "#9ca3af";
-        FavoriteBtn.classList.add("favoriteBtn")
+        FavoriteBtn.classList.add("favoriteBtn");
 
         FavoriteBtn.addEventListener("click", event => {
-            const SavedBookMark = getBookmarks()
+            const SavedBookMark = getBookmarks();
             const selectedBookmark = SavedBookMark.find(favorite => {
-                return favorite.id === bookmark.id
-            })
+                return favorite.id === bookmark.id;
+            });
+
             selectedBookmark.isFavorite = !selectedBookmark.isFavorite;
-
-
             saveBookmarks(SavedBookMark);
+            applyFilters();
+        });
 
-            applyFilters()
-
-        }
-        )
-        //Remove
+        // Remove
         if (activeFilter == "Trash") {
-            trashCan.src = "rotate-ccw.svg"
-            trashCan.alt = "Restore"
-            trashCan.title = "Restore"
-            RemoveBtn.appendChild(trashCan)
-            RemoveBtn.classList.add("RestoreBtn")
+            trashCan.src = "rotate-ccw.svg";
+            trashCan.alt = "Restore";
+            trashCan.title = "Restore";
+            RemoveBtn.appendChild(trashCan);
+            RemoveBtn.classList.add("RestoreBtn");
 
+            PermanentDeleteImg.src = "x2.svg";
+            PermanentDeleteImg.alt = "PermanentDelete";
+            PermanentDeleteImg.title = "PermanentDelete";
+            Card.appendChild(PermanentDeleteBtn);
+            PermanentDeleteBtn.appendChild(PermanentDeleteImg);
+            PermanentDeleteBtn.classList.add("PermanentDelete");
         } else {
-            trashCan.src = "trash.svg"
-            trashCan.alt = "Delete"
-            trashCan.title = "Trash"
-            RemoveBtn.appendChild(trashCan)
-            RemoveBtn.classList.add("RemoveBtn")
-
+            trashCan.src = "trash.svg";
+            trashCan.alt = "Delete";
+            trashCan.title = "Trash";
+            RemoveBtn.appendChild(trashCan);
+            RemoveBtn.classList.add("RemoveBtn");
         }
-
 
         RemoveBtn.addEventListener("click", event => {
-            const SavedBookMark = getBookmarks()
+            const SavedBookMark = getBookmarks();
             const DeleteBookMark = SavedBookMark.find(item => {
+                return item.id === bookmark.id;
+            });
+
+            DeleteBookMark.isDeleted = !DeleteBookMark.isDeleted;
+            saveBookmarks(SavedBookMark);
+            applyFilters();
+        });
+
+        PermanentDeleteBtn.addEventListener("click", event => {
+         const answer = confirm("Are you sure you want to permanently delete this bookmark?");
+
+    if (!answer) {
+        return;
+    }
+            const SavedBookMark = getBookmarks();
+            const PermanentBookMark = SavedBookMark.filter(item => {
+               
+                return item.id !== bookmark.id;
+            });
+
+           
+                    
+               
+
+            saveBookmarks(PermanentBookMark);
+            applyFilters();
+        });
+
+        EditImg.src = "square-pen.svg"
+        EditBtn.appendChild(EditImg)
+        EditImg.alt = "Edit";
+        EditImg.title = "Edit";
+        EditBtn.classList.add("EditBtn");
+
+
+
+
+        EditBtn.addEventListener("click", event => {
+            const Target = getBookmarks()
+            const Edit = Target.find(item => {
+
                 return item.id === bookmark.id
             })
+            editingBookmarkId = Edit.id;
+            isEditing = true;
+            bookmarkModal.hidden = false;
+            bookmarkTitle.value = Edit.title
+            bookmarkUrl.value = Edit.url
+            bookmarkCategory.value = Edit.category
+            bookmarkFavorites.checked = Edit.isFavorite
 
-            DeleteBookMark.isDeleted = !DeleteBookMark.isDeleted
-            saveBookmarks(SavedBookMark);
-            applyFilters()
+
+
+
+
+
 
 
         })
@@ -439,70 +452,24 @@ function renderBookmarks(filteredBookmarks) {
 
 
 
-        Card.appendChild(Title)
-        Card.appendChild(Link)
-        Card.appendChild(Category)
+
+
+        Card.appendChild(Title);
+        Card.appendChild(Link);
+        Card.appendChild(Category);
+
         if (activeFilter !== "Trash") {
             Card.appendChild(FavoriteBtn);
+            Card.appendChild(EditBtn)
         }
-        Card.appendChild(RemoveBtn)
-        bookmarksContainer.appendChild(Card)
 
+        Card.appendChild(RemoveBtn);
 
+        bookmarksContainer.appendChild(Card);
     });
-
-
-
-
-
-
-
-
-
+   
 }
 
 
-
 // Display saved bookmarks when page loads
-//renderBookmarks();
-applyFilters()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//console.log(localStorage.getItem("bookmark"))
-//localStorage.removeItem("");
-//localStorage.clear();
-
-
-
-
-
-
-
-
+applyFilters();
