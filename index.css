@@ -579,7 +579,28 @@ body.dark .main-item {
 .sidebar.collapsed .nav-item:hover {
     transform: scale(1.08);
 }
-
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 80px;
+    z-index: 9999;
+}
+.toast {
+    background-color: #17213f;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.favicon {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 8px;
+}
 
 
 

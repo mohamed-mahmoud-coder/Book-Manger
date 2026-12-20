@@ -7,19 +7,20 @@
   <title>Save It</title>
   <link href="index.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link alt="Book mark logo" rel="icon" type="image/svg+xml" href="bookmark.svg" />
+  <link alt="Book mark logo" rel="icon" type="image/svg+xml" href="./assets/bookmark.svg" />
 </head>
 
 <body>
   <!-- Sidebar -->
   <aside class="sidebar">
     <button id="close-toggle" type="button" title="Close Sidebar">
-      <img id="closeS" src="panel-left.svg" alt="close Sidebar" />
+      <img id="closeS" src="./assets/panel-left.svg" alt="close Sidebar" />
     </button>
+
     <!-- Brand / Logo -->
     <div class="brand-container">
       <button id="brand-toggle" type="button" aria-label="Open Sidebar">
-        <img id="bIcon" src="bookmark.svg" alt="Toggle Sidebar" />
+        <img id="bIcon" src="./assets/bookmark.svg" alt="Toggle Sidebar" />
       </button>
 
       <div class="b-text">
@@ -31,43 +32,43 @@
     <!-- Sidebar Navigation -->
     <ul class="nav-list">
       <li>
-        <button class="nav-item" type="button"  data-filter="all" title="All Bookmarks">
-          <img src="house.svg" />
+        <button class="nav-item" type="button" data-filter="all" title="All Bookmarks">
+          <img src="./assets/house.svg" />
           <span>All Bookmarks</span>
         </button>
       </li>
 
       <li>
         <button class="nav-item" type="button" data-filter="favorites" title="Favorites">
-          <img src="star.svg" />
+          <img src="./assets/star.svg" />
           <span>Favorites</span>
         </button>
       </li>
 
       <li>
         <button class="nav-item" type="button" data-filter="Work" title="Work">
-          <img src="briefcase-business.svg" />
+          <img src="./assets/briefcase-business.svg" />
           <span>Work</span>
         </button>
       </li>
 
       <li>
         <button class="nav-item" type="button" data-filter="Learning" title="Learning">
-          <img src="library.svg" />
+          <img src="./assets/library.svg" />
           <span>Learning</span>
         </button>
       </li>
 
       <li>
         <button class="nav-item" type="button" data-filter="Entertainment" title="Entertainment">
-          <img src="clapperboard.svg" />
+          <img src="./assets/clapperboard.svg" />
           <span>Entertainment</span>
         </button>
       </li>
 
       <li>
         <button class="nav-item" type="button" data-filter="Trash" title="Trash">
-          <img src="trash.svg" />
+          <img src="./assets/trash.svg" />
           <span>Trash</span>
         </button>
       </li>
@@ -85,7 +86,7 @@
 
     <!-- Settings -->
     <div id="settings">
-      <a href="https://github.com/mohamed-mahmoud-coder" style="color: inherit" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/mohamed-mahmoud-coder/Book-Manger.git" style="color: inherit" title=" The Source Code " target="_blank" rel="noopener noreferrer">
         <i class="fa-solid fa-cog fa-spin fa-spin-reverse"></i>
       </a>
     </div>
@@ -97,7 +98,7 @@
     <!-- Header -->
     <header class="header-class">
       <div class="search-container">
-        <img id="sIcon" src="search.svg" alt="Search logo" />
+        <img id="sIcon" src="./assets/search.svg" alt="Search logo" />
 
         <input id="search" type="search" placeholder="Search bookmarks... (e.g. Linkedin, Github)" />
       </div>
@@ -111,42 +112,42 @@
         <p>Manage and organize your saved links.</p>
       </div>
 
-      <img src="bookmark-illustration.png" alt="Bookmark illustration" />
+      <img src="./assets/bookmark-illustration.png" alt="Bookmark illustration" />
     </div>
 
     <!-- Category Filters -->
     <ul class="main-list">
       <li>
-        <button class="main-item"  data-filter="all" type="button">
-          <img src="layout-grid.svg" />
+        <button class="main-item" data-filter="all" type="button">
+          <img src="./assets/layout-grid.svg" />
           <span>All Bookmarks</span>
         </button>
       </li>
 
       <li>
         <button class="main-item" data-filter="favorites" type="button">
-          <img src="star.svg" />
+          <img src="./assets/star.svg" />
           <span>Favorites</span>
         </button>
       </li>
 
       <li>
         <button class="main-item" data-filter="Work" type="button">
-          <img src="briefcase-business.svg" />
+          <img src="./assets/briefcase-business.svg" />
           <span>Work</span>
         </button>
       </li>
 
       <li>
         <button class="main-item" data-filter="Learning" type="button">
-          <img src="library.svg" />
+          <img src="./assets/library.svg" />
           <span>Learning</span>
         </button>
       </li>
 
       <li>
         <button class="main-item" data-filter="Entertainment" type="button">
-          <img src="clapperboard.svg" />
+          <img src="./assets/clapperboard.svg" />
           <span>Entertainment</span>
         </button>
       </li>
@@ -159,16 +160,16 @@
     </ul>
 
     <!-- Bookmarks -->
-    <div class="bookmarks-container"  >
+    <div class="bookmarks-container">
       <!-- Bookmark cards will appear here -->
-      <h2 class="empty-state" >Please add a bookmark to get started</h2>
+      <h2 class="empty-state">Please add a bookmark to get started</h2>
     </div>
 
     <!-- Quick Stats -->
     <div class="Quick-Stats">
       <div class="stats-content">
         <div class="stats-heading">
-          <img class="stats-icon" src="chart-no-axes-combined.svg" />
+          <img class="stats-icon" src="./assets/chart-no-axes-combined.svg" />
           <h4>Quick Stats</h4>
         </div>
 
@@ -190,57 +191,55 @@
         </div>
       </div>
 
-      <img class="states-img" src="states.png" alt="Statistics illustration" />
+      <img class="states-img" src="./assets/states.png" alt="Statistics illustration" />
     </div>
   </main>
+
   <!-- Add Bookmark Modal -->
   <div class="modal-overlay" id="bookmarkAdd-modal" hidden="true">
-    <div class="title-modal">
-      <h3>Add Bookmark</h3>
-      <button type="button" id="close-modal">
-        <img src="x.svg" alt="close" />
-      </button>
+    <div class="modal-box">
+      <div class="title-modal">
+        <h3>Add Bookmark</h3>
+        <button type="button" id="close-modal">
+          <img src="./assets/x.svg" alt="close" />
+        </button>
+      </div>
+
+      <form id="bookmark-form">
+        <div class="form-group">
+          <label for="bookmark-title"> Title </label>
+          <input type="text" id="bookmark-title" placeholder="Enter bookmark title" required />
+        </div>
+
+        <div class="form-group">
+          <label for="bookmark-url">URL</label>
+          <input type="url" id="bookmark-url" placeholder="https://example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="bookmark-category">Category</label>
+          <select id="bookmark-category" required>
+            <option value="" disabled selected>Select category</option>
+            <option value="Work">Work</option>
+            <option value="Learning">Learning</option>
+            <option value="Entertainment">Entertainment</option>
+          </select>
+        </div>
+
+        <label class="favorite-option">
+          <input type="checkbox" id="bookmark-favorite">
+          Add to Favorites
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal">Cancel</button>
+          <button type="submit" id="save-bookmark">Save Bookmark</button>
+        </div>
+      </form>
     </div>
-
-    <form id="bookmark-form">
-      <div class="form-group">
-        <label for="bookmark-title"> Title </label>
-        <input type="text" id="bookmark-title" placeholder="Enter bookmark title" required />
-      </div>
-
-
-      <div class="form-group">
-
-        <label for="bookmark-url">URL</label>
-        <input type="url" id="bookmark-url" placeholder="https://example.com" required />
-
-      </div>
-
-      <div class="form-group">
-        <label for="bookmark-category">Category</label>
-        <select id="bookmark-category" required>
-          <option value="" disabled selected>Select category</option>
-          <option value="Work">Work</option>
-          <option value="Learning">Learning</option>
-          <option value="Entertainment">Entertainment</option>
-
-        </select>
-
-      </div>
-
-      <label class="favorite-option">
-        <input type="checkbox" id="bookmark-favorite">
-        Add to Favorites
-
-      </label>
-
-      <div class="modal-actions">
-        <button type="button" id="cancel-modal">Cancel</button>
-        <button type="submit" id="save-bookmark">Save Bookmark</button>
-      </div>
-
-    </form>
   </div>
+
+  <div id="toast-container" class="toast-container"></div>
 
   <script src="index.js"></script>
 </body>

@@ -1,9 +1,9 @@
-
 const light = document.getElementById("dark-light");
 const closeSideBar = document.getElementById("close-toggle");
 const sidebar = document.querySelector(".sidebar");
 const brandToggle = document.getElementById("brand-toggle");
 const addBookMark = document.getElementById("add-btn");
+const saveBookmarkBtn = document.getElementById("save-bookmark");
 const bookmarkModal = document.querySelector(".modal-overlay");
 const closeModal = document.getElementById("close-modal");
 const cancelModal = document.getElementById("cancel-modal");
@@ -19,6 +19,7 @@ const filterButtons = document.querySelectorAll("[data-filter]");
 const StatsTotal = document.querySelector(".Stats-total")
 const StatsFavorites = document.querySelector(".Stats-favorites")
 const StatsTrash = document.querySelector(".Stats-Trash")
+const toastContainer = document.getElementById("toast-container");
 
 
 light.addEventListener("click", event => {
@@ -92,6 +93,7 @@ bookmarkForm.addEventListener("submit", event => {
 
 
         saveBookmarks(bookmarks)
+        showToast("Bookmark updated successfully!");
         bookmarkForm.reset()
         bookmarkModal.hidden = true;
         applyFilters();
@@ -111,7 +113,7 @@ bookmarkForm.addEventListener("submit", event => {
 
 
     }
-    
+
 
 
 });
@@ -191,19 +193,31 @@ function updateStats() {
 
     const FavoriteBookmark = overAllBookmark.filter(favorite => {
         if (favorite.isFavorite === true && favorite.isDeleted === false) {
-            return favorite ;
+            return favorite;
         }
 
     });
     StatsFavorites.textContent = FavoriteBookmark.length
 
-    const DeleteItItem= overAllBookmark.filter(bookmark=>{
-       return bookmark.isDeleted==true
+    const DeleteItItem = overAllBookmark.filter(bookmark => {
+        return bookmark.isDeleted == true
     })
     StatsTrash.textContent = DeleteItItem.length
 
 
 
+}
+
+function showToast(message) {
+    const toast = document.createElement("div");
+
+    toast.textContent = message;
+    toast.classList.add("toast");
+
+    toastContainer.appendChild(toast);
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
 }
 
 
@@ -261,9 +275,10 @@ function addBookmark() {
     const bookmarks = getBookmarks();
     bookmarks.push(bookmark);
     saveBookmarks(bookmarks);
+    showToast("Bookmark added successfully!");
 
     return true;
-    
+
 }
 
 
@@ -277,32 +292,32 @@ function renderBookmarks(filteredBookmarks) {
     );
 
     // Check if there are no bookmarks
-   
+
 
     if (bookmarks.length === 0) {
         emptyState.hidden = false;
 
         if (searchInput.value.trim() !== "") {
-    emptyState.textContent =
-        `No bookmarks found for "${searchInput.value.trim()}". Try another search.`;
-    
-
-} else  if (activeFilter === "Trash") {
-    emptyState.textContent = "Your trash is empty";
-        
-
-}else if (activeFilter === "favorites") {
-    emptyState.textContent = "No favorite bookmarks yet.";
-} 
-else if ((activeFilter !== "all") ) {
-    emptyState.textContent = `No ${activeFilter} bookmarks yet.`;
-} 
+            emptyState.textContent =
+                `No bookmarks found for "${searchInput.value.trim()}". Try another search.`;
 
 
-else {
-    emptyState.textContent =
-        "You haven't saved any bookmarks yet. Start by adding your first bookmark!";
-}
+        } else if (activeFilter === "Trash") {
+            emptyState.textContent = "Your trash is empty";
+
+
+        } else if (activeFilter === "favorites") {
+            emptyState.textContent = "No favorite bookmarks yet.";
+        }
+        else if ((activeFilter !== "all")) {
+            emptyState.textContent = `No ${activeFilter} bookmarks yet.`;
+        }
+
+
+        else {
+            emptyState.textContent =
+                "You haven't saved any bookmarks yet. Start by adding your first bookmark!";
+        }
 
         return;
     }
@@ -316,6 +331,7 @@ else {
         // Create elements
         const Card = document.createElement("div");
         const Title = document.createElement("h3");
+        const favicon = document.createElement("img");
         const Link = document.createElement("a");
         const Category = document.createElement("p");
         const FavoriteBtn = document.createElement("button");
@@ -325,6 +341,13 @@ else {
         const PermanentDeleteImg = document.createElement("img");
         const EditBtn = document.createElement("button")
         const EditImg = document.createElement("img")
+        const domain = new URL(url).hostname;
+        //console.log(domain);
+        favicon.src = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+        favicon.alt = `${title}pic`;
+        favicon.title = `${domain}`;
+        favicon.classList.add("favicon")
+
 
 
         Card.classList.add("bookmark-card");
@@ -359,26 +382,35 @@ else {
             });
 
             selectedBookmark.isFavorite = !selectedBookmark.isFavorite;
+            if (selectedBookmark.isFavorite) {
+                showToast("Added to favorites!");
+
+            } else {
+                showToast("Removed from favorites!");
+
+            }
+
             saveBookmarks(SavedBookMark);
+
             applyFilters();
         });
 
         // Remove
         if (activeFilter == "Trash") {
-            trashCan.src = "rotate-ccw.svg";
+            trashCan.src = "./assets/rotate-ccw.svg";
             trashCan.alt = "Restore";
             trashCan.title = "Restore";
             RemoveBtn.appendChild(trashCan);
             RemoveBtn.classList.add("RestoreBtn");
 
-            PermanentDeleteImg.src = "x2.svg";
+            PermanentDeleteImg.src = "./assets/x2.svg";
             PermanentDeleteImg.alt = "PermanentDelete";
             PermanentDeleteImg.title = "PermanentDelete";
             Card.appendChild(PermanentDeleteBtn);
             PermanentDeleteBtn.appendChild(PermanentDeleteImg);
             PermanentDeleteBtn.classList.add("PermanentDelete");
         } else {
-            trashCan.src = "trash.svg";
+            trashCan.src = "./assets/trash.svg";
             trashCan.alt = "Delete";
             trashCan.title = "Trash";
             RemoveBtn.appendChild(trashCan);
@@ -392,31 +424,41 @@ else {
             });
 
             DeleteBookMark.isDeleted = !DeleteBookMark.isDeleted;
+            if (DeleteBookMark.isDeleted) {
+                showToast("Bookmark moved to trash!");
+
+            } else {
+                showToast("Bookmark restored successfully!");
+
+            }
             saveBookmarks(SavedBookMark);
             applyFilters();
         });
 
         PermanentDeleteBtn.addEventListener("click", event => {
-         const answer = confirm("Are you sure you want to permanently delete this bookmark?");
+            const answer = confirm("Are you sure you want to permanently delete this bookmark?");
 
-    if (!answer) {
-        return;
-    }
+            if (!answer) {
+                return;
+            }
             const SavedBookMark = getBookmarks();
             const PermanentBookMark = SavedBookMark.filter(item => {
-               
+
                 return item.id !== bookmark.id;
             });
 
-           
-                    
-               
+
+
+
+
+
 
             saveBookmarks(PermanentBookMark);
+            showToast("Bookmark permanently deleted!");
             applyFilters();
         });
 
-        EditImg.src = "square-pen.svg"
+        EditImg.src = "./assets/square-pen.svg"
         EditBtn.appendChild(EditImg)
         EditImg.alt = "Edit";
         EditImg.title = "Edit";
@@ -433,12 +475,19 @@ else {
             })
             editingBookmarkId = Edit.id;
             isEditing = true;
+            if (isEditing) {
+                saveBookmarkBtn.textContent = "Save Changes"
+            } else {
+                saveBookmarkBtn.textContent = "Save Bookmark"
+
+            }
+
+
             bookmarkModal.hidden = false;
             bookmarkTitle.value = Edit.title
             bookmarkUrl.value = Edit.url
             bookmarkCategory.value = Edit.category
             bookmarkFavorites.checked = Edit.isFavorite
-
 
 
 
@@ -454,7 +503,9 @@ else {
 
 
 
+        Card.appendChild(favicon);
         Card.appendChild(Title);
+
         Card.appendChild(Link);
         Card.appendChild(Category);
 
@@ -465,9 +516,10 @@ else {
 
         Card.appendChild(RemoveBtn);
 
+
         bookmarksContainer.appendChild(Card);
     });
-   
+
 }
 
 
