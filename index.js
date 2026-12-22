@@ -20,6 +20,7 @@ const StatsTotal = document.querySelector(".Stats-total")
 const StatsFavorites = document.querySelector(".Stats-favorites")
 const StatsTrash = document.querySelector(".Stats-Trash")
 const toastContainer = document.getElementById("toast-container");
+const titleModal = document.querySelector(".title-modal h3");
 
 
 light.addEventListener("click", event => {
@@ -42,6 +43,8 @@ brandToggle.addEventListener("click", event => {
 
 addBookMark.addEventListener("click", event => {
     isEditing = false;
+    saveBookmarkBtn.textContent = "Save Bookmark"
+    titleModal.innerHTML = '<i class="fa-solid fa-plus"></i> Add Bookmark';
     editingBookmarkId = null;
     bookmarkForm.reset();
     bookmarkModal.hidden = false;
@@ -330,6 +333,7 @@ function renderBookmarks(filteredBookmarks) {
 
         // Create elements
         const Card = document.createElement("div");
+        const Actions = document.createElement("div");
         const Title = document.createElement("h3");
         const favicon = document.createElement("img");
         const Link = document.createElement("a");
@@ -347,6 +351,21 @@ function renderBookmarks(filteredBookmarks) {
         favicon.alt = `${title}pic`;
         favicon.title = `${domain}`;
         favicon.classList.add("favicon")
+        const OpenBtn = document.createElement("a");
+const OpenIcon = document.createElement("i");
+
+OpenBtn.href = url;
+OpenBtn.target = "_blank";
+OpenBtn.rel = "noopener noreferrer";
+OpenBtn.title = "Open Website";
+
+OpenIcon.classList.add(
+    "fa-solid",
+    "fa-arrow-up-right-from-square"
+);
+
+OpenBtn.appendChild(OpenIcon);
+OpenBtn.classList.add("OpenBtn");
 
 
 
@@ -477,11 +496,8 @@ function renderBookmarks(filteredBookmarks) {
             isEditing = true;
             if (isEditing) {
                 saveBookmarkBtn.textContent = "Save Changes"
-            } else {
-                saveBookmarkBtn.textContent = "Save Bookmark"
-
-            }
-
+               titleModal.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Edit Bookmark';
+            } 
 
             bookmarkModal.hidden = false;
             bookmarkTitle.value = Edit.title
@@ -498,7 +514,7 @@ function renderBookmarks(filteredBookmarks) {
         })
 
 
-
+          Actions.classList.add("card-actions");
 
 
 
@@ -509,12 +525,19 @@ function renderBookmarks(filteredBookmarks) {
         Card.appendChild(Link);
         Card.appendChild(Category);
 
-        if (activeFilter !== "Trash") {
-            Card.appendChild(FavoriteBtn);
-            Card.appendChild(EditBtn)
-        }
+      if (activeFilter !== "Trash") {
+    Actions.appendChild(FavoriteBtn);
+    Actions.appendChild(OpenBtn);
+    Actions.appendChild(EditBtn);
+    Actions.appendChild(RemoveBtn);
+} else {
+    Actions.appendChild(OpenBtn);
+    Actions.appendChild(RemoveBtn);
+    Actions.appendChild(PermanentDeleteBtn);
+}
 
-        Card.appendChild(RemoveBtn);
+Card.appendChild(Actions);
+        
 
 
         bookmarksContainer.appendChild(Card);

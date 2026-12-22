@@ -1,3 +1,10 @@
+/* =====================================================
+   SAVE IT — BOOKMARK MANAGER
+   Organized stylesheet
+   Sections: Base, Sidebar, Main UI, Cards, Modal,
+   Dark Mode, Responsive Design
+   ===================================================== */
+
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
 
 * {
@@ -5,6 +12,7 @@
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
   font-family: "Inter", sans-serif;
   color: #0f1b3d;
@@ -13,6 +21,7 @@ body {
   line-height: 1.5;
   background-color: #ffffff;
 }
+
 .sidebar {
      width: 18%;
     min-width: 220px;
@@ -32,11 +41,13 @@ body {
   color: #ffffff;
   box-shadow: 4px 4px 20px rgba(15, 27, 61, 0.12);
 }
+
 .sidebar.collapsed {
   width: 80px;
      min-width: 80px;
 
 }
+
 .sidebar.collapsed  .nav-list span {
 display: none;
 justify-content: center;
@@ -44,23 +55,27 @@ justify-content: center;
  padding: 12px 0;
 
 }
+
 .sidebar.collapsed  .b-text  {
 display: none;
 
 
 }
+
 .sidebar.collapsed  .sidebar-card  {
 display: none;
 
 
 
 }
+
 .sidebar.collapsed  #close-toggle {
 display: none;
 justify-content: center;
 
  padding: 12px 0;
 }
+
 .sidebar.collapsed  #settings  {
 justify-content: center;
 align-items: center;
@@ -68,6 +83,7 @@ align-items: center;
 
 
 }
+
 .sidebar.collapsed  .brand-container  {
 justify-content: center;
 align-items: center;
@@ -75,6 +91,7 @@ align-items: center;
  padding: 12px 0;
 
 }
+
 .sidebar {
     transition: width 0.3s ease;
 }
@@ -87,6 +104,7 @@ align-items: center;
   padding-left: 15px;
   margin: 1rem;
 }
+
 .brand-container img {
   transform: translateY(-15px);
   width: 60px;
@@ -97,11 +115,13 @@ align-items: center;
   color: #aab4cc;
   margin-top: 4px;
 }
+
 #brand-toggle {
   border: none;
   background-color: transparent;
   cursor: pointer;
 }
+
 #close-toggle {
   background-color: transparent;
 
@@ -121,9 +141,11 @@ align-items: center;
   transform 0.3s ease  ,
   background-color 0.3s ease;
 }
+
 #close-toggle:hover {
   background-color: #263453;
 }
+
 #close-toggle:active{
   background-color: #798fbd6e;
  transform: scale(0.80);
@@ -137,6 +159,7 @@ align-items: center;
   flex-direction: column;
   gap: 8px;
 }
+
 .nav-item {
   display: flex;
 
@@ -159,16 +182,19 @@ align-items: center;
         transform 0.2s ease,
         box-shadow 0.2s ease;
 }
+
 .nav-item:hover {
    background-color: #263b79;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
 .nav-item:active {
   background-color: #263b79;
   color: #ffffff;
    transform: scale(0.94);
 }
+
 .nav-item.active {
     background-color: #263b79;
     color: #ffffff;
@@ -222,6 +248,7 @@ align-items: center;
   padding: 24px 32px;
   gap: 30px;
 }
+
 .header-class {
   display: flex;
   flex-direction: row;
@@ -252,14 +279,26 @@ align-items: center;
   font-size: 14px;
   outline: none;
 }
+
 #search::placeholder {
   color: #354879;
 }
+
 #sIcon {
   position: absolute;
   left: 15px;
   top: 50%;
   transform: translateY(-50%);
+}
+
+.title-modal h3 i {
+    font-size: 19px;
+    margin-right: 8px;
+    color: #cc2468;
+}
+
+.title-modal h3 .fa-pen-to-square {
+    color: #0ea5e9;
 }
 
 #dark-light {
@@ -280,66 +319,16 @@ align-items: center;
     background-color 0.5s ease,
     transform 0.5s ease;
 }
+
 #dark-light:hover {
   background-color: #dce2ed55;
   transform: translateY(-2px);
 }
+
 #dark-light:active{
 color: #aab4cc;
   transform: scale(0.90);
  
-}
-body.dark #dark-light {
-  background-color: #1e293b;
-  color: #facc15;
-  
-}
-
-body.dark #dark-light:hover {
-  background-color: #334155;
-}
-
-body.dark{
-background-color: #0f172a; 
-color: #ffffff;
-
-
-
-}
-body.dark #search{
-   flex: 1;
-  min-width: 0;
-
-  border-radius: 20px;
-  width: 100%;
-  padding: 13px 16px 13px 44px;
-  background-color: #1e293b;
-  color: #f1f5f9;
-  border: 1px solid #334155;
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
-}
-body.dark .main-header {
-    background: #1e293b;
-    color: #f1f5f9;
-}
-
-body.dark .Quick-Stats {
-    background-color: #1e293b;
-}
-
-body.dark .Quick-Stats h4 {
-    color: #f1f5f9;
-}
-
-body.dark .stat-item span {
-    color: #cbd5e1;
-}
-
-body.dark .main-item {
-    background-color: #263453;
-    border-color: #334155;
 }
 
 .main-header {
@@ -361,6 +350,7 @@ body.dark .main-item {
 .main-header span {
   color: #ff3d8b;
 }
+
 .main-header img {
   justify-content: center;
   width: 300px;
@@ -402,18 +392,22 @@ body.dark .main-item {
     background-color 0.25s ease,
     transform 0.2s ease;
 }
+
 .main-item:hover {
   background-color: #263b79;
   transform: translateY(-2px);
 }
+
 .main-item:active {
   background-color: #101a35;
   transform: scale(0.97);
 }
+
 .main-item img {
   width: 17px;
   height: 17px;
 }
+
 #add-btn {
   display: flex;
   flex-direction: row;
@@ -447,11 +441,13 @@ body.dark .main-item {
   background-color: #cc2468;
   transform: scale(0.97);
 }
+
 #add-btn span {
   font-size: 22px;
   font-weight: bold;
   line-height: 1;
 }
+
 .bookmarks-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -459,6 +455,7 @@ body.dark .main-item {
   width: 100%;
   align-items: start;
 }
+
 .empty-state {
     grid-column: 1 / -1;
     text-align: center;
@@ -467,6 +464,7 @@ body.dark .main-item {
     font-size: 16px;
     font-weight: 500;
 }
+
 .Quick-Stats {
   display: flex;
   align-items: center;
@@ -488,12 +486,14 @@ body.dark .main-item {
   gap: 16px;
 
 }
+
 .stats-heading {
     display: flex;
     align-items: center;
     gap: 8px;
   
 }
+
 .stats-icon {
     width: 28px;
     height: 28px;
@@ -529,7 +529,6 @@ body.dark .main-item {
     color: #e4531af9 !important;
 }
 
-
 .Quick-Stats h4 {
     color: #17213f;
     font-size: 16px;
@@ -542,13 +541,12 @@ body.dark .main-item {
   margin-left: auto;
   object-fit: contain;
 }
-/* Brand button */
+
 #brand-toggle {
     position: relative;
     cursor: pointer;
 }
 
-/* Tooltip */
 .sidebar.collapsed #brand-toggle::after {
     content: "Open Sidebar";
     position: absolute;
@@ -576,15 +574,18 @@ body.dark .main-item {
     visibility: visible;
     transform: translateY(-50%) translateX(0);
 }
+
 .sidebar.collapsed .nav-item:hover {
     transform: scale(1.08);
 }
+
 .toast-container {
     position: fixed;
     top: 20px;
     right: 80px;
     z-index: 9999;
 }
+
 .toast {
     background-color: #17213f;
     color: white;
@@ -594,6 +595,7 @@ body.dark .main-item {
     font-size: 14px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
 .favicon {
     width: 52px;
     height: 52px;
@@ -602,7 +604,507 @@ body.dark .main-item {
     margin-bottom: 8px;
 }
 
+.modal-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: inherit;
+ 
+  position: fixed;
+  inset: 0;
+background-color: rgba(0, 0, 0, 0.5);;
 
+}
+
+.modal-box {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    background-color: #ffffff;
+    color: #17213f;
+
+    width: 90%;
+    max-width: 480px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+
+    padding: 30px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.title-modal{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+ justify-content: space-between;
+  width: 100%;
+  font-family: inherit;
+   margin-bottom: 25px;
+
+
+}
+
+.title-modal h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #17213f;
+}
+
+.title-modal button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.title-modal button:hover {
+    background-color: #f1f5f9;
+}
+
+.title-modal {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 15px;
+}
+
+.title-modal button img {
+    width: 20px;
+    height: 20px;
+}
+
+.title-modal span {
+font-size: 27px;
+color: #cc2468;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #17213f;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid #dce2ed;
+    border-radius: 9px;
+
+    background-color: #f8fafc;
+    color: #17213f;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: all 0.2s ease;
+    
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #4839e8;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(72, 57, 232, 0.1);
+}
+
+.favorite-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    margin: 5px 0 20px;
+
+    color: #17213f;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.favorite-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: #4839e8;
+    cursor: pointer;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 10px;
+}
+
+.modal-actions button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 110px;
+    padding: 11px 18px;
+
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#cancel-modal {
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #dce2ed;
+}
+
+#cancel-modal:hover {
+    background-color: #f1f5f9;
+}
+
+#save-bookmark {
+    background-color: #ff3d8b;
+    color: #ffffff;
+    border: 1px solid #ff3d8b;
+}
+
+#save-bookmark:hover {
+    background-color: #e92e79;
+    transform: translateY(-2px);
+}
+
+.modal-actions button:active {
+    transform: scale(0.97);
+}
+
+.bookmark-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px;
+    background-color: #ffffff;
+    border: 1.5px solid #6b63e8;
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bookmark-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(72, 57, 232, 0.12);
+}
+
+.bookmark-card h3 {
+    font-size: 17px;
+    color: #17213f;
+}
+
+.bookmark-card a {
+    color: #64748b;
+    font-size: 14px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.bookmark-card .favicon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 0;
+}
+
+.bookmark-card p {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    width: 100%;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.card-actions button,
+.card-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 9px;
+    background-color: #f1f5f9;
+    color: #475569;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-actions button:hover,
+.card-actions a:hover {
+    background-color: #e0e7ff;
+    color: #4839e8;
+    transform: translateY(-2px);
+}
+
+.card-actions img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.favoriteBtn {
+    font-size: 21px;
+}
+
+.card-actions .OpenBtn {
+    color: #4839e8;
+}
+
+.card-actions .RemoveBtn {
+    background-color: #fecaca;
+    color: #b91c1c;
+}
+
+.card-actions .RemoveBtn img {
+    filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(5000%) hue-rotate(350deg);
+}
+
+.card-actions .RemoveBtn:hover,
+.card-actions .PermanentDelete:hover {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+
+.card-actions .RemoveBtn:hover img,
+.card-actions .PermanentDelete:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+/* =====================================================
+   DARK MODE
+   ===================================================== */
+
+body.dark #dark-light {
+  background-color: #1e293b;
+  color: #facc15;
+  
+}
+
+body.dark #dark-light:hover {
+  background-color: #334155;
+}
+
+body.dark{
+background-color: #0f172a; 
+color: #ffffff;
+
+
+
+}
+
+body.dark #search{
+   flex: 1;
+  min-width: 0;
+
+  border-radius: 20px;
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+body.dark .main-header {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark .Quick-Stats {
+    background-color: #1e293b;
+}
+
+body.dark .Quick-Stats h4 {
+    color: #f1f5f9;
+}
+
+body.dark .stat-item span {
+    color: #cbd5e1;
+}
+
+body.dark .main-item {
+    background-color: #263453;
+    border-color: #334155;
+}
+
+body.dark .bookmark-card {
+    background-color: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+body.dark .bookmark-card:hover {
+    border-color: #6366f1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+body.dark .bookmark-card h3 {
+    color: #f1f5f9;
+}
+
+body.dark .bookmark-card a {
+    color: #94a3b8;
+}
+
+body.dark .card-actions {
+    border-top-color: #334155;
+}
+
+body.dark .card-actions button,
+body.dark .card-actions a {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+body.dark .card-actions button:hover,
+body.dark .card-actions a:hover {
+    background-color: #475569;
+    color: #ffffff;
+}
+
+body.dark .card-actions .OpenBtn {
+    color: #a5b4fc;
+}
+
+body.dark .card-actions .RemoveBtn {
+    background-color: #7f1d1d;
+    color: #fecaca;
+}
+
+body.dark .card-actions .RemoveBtn:hover,
+body.dark .card-actions .PermanentDelete:hover {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+
+body.dark .empty-state {
+    color: #94a3b8;
+}
+
+body.dark .modal-box {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+}
+
+body.dark .title-modal {
+    border-bottom-color: #334155;
+}
+
+body.dark .title-modal h3 {
+    color: #f8fafc;
+}
+
+body.dark .title-modal button:hover {
+    background-color: #334155;
+}
+
+body.dark .title-modal button img {
+    filter: invert(1);
+}
+
+body.dark .form-group label {
+    color: #e2e8f0;
+}
+
+body.dark .form-group input,
+body.dark .form-group select {
+    background-color: #0f172a;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+body.dark .form-group input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark .form-group input:focus,
+body.dark .form-group select:focus {
+    background-color: #1e293b;
+    border-color: #818cf8;
+}
+
+body.dark .favorite-option {
+    color: #e2e8f0;
+}
+
+body.dark #cancel-modal {
+    background-color: #334155;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+body.dark #cancel-modal:hover {
+    background-color: #475569;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
 
 @media (max-width: 900px) {
 
@@ -732,4 +1234,283 @@ body.dark .main-item {
 }
 
 
+/* ---------- Dark mode: bookmark cards and actions ---------- */
 
+body.dark .bookmark-card {
+    background-color: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+body.dark .bookmark-card:hover {
+    border-color: #6366f1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+body.dark .bookmark-card h3 {
+    color: #f1f5f9;
+}
+
+body.dark .bookmark-card a {
+    color: #94a3b8;
+}
+
+body.dark .card-actions {
+    border-top-color: #334155;
+}
+
+body.dark .card-actions button,
+body.dark .card-actions a {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+body.dark .card-actions button:hover,
+body.dark .card-actions a:hover {
+    background-color: #475569;
+    color: #ffffff;
+}
+
+body.dark .card-actions .OpenBtn {
+    color: #a5b4fc;
+}
+
+body.dark .card-actions .RemoveBtn {
+    background-color: #7f1d1d;
+    color: #fecaca;
+}
+
+body.dark .card-actions .RemoveBtn:hover,
+body.dark .card-actions .PermanentDelete:hover {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+
+body.dark .empty-state {
+    color: #94a3b8;
+}
+
+/* =====================================================
+   RESPONSIVE REFINEMENTS
+   ===================================================== */
+
+@media (max-width: 900px) {
+    .main-home {
+        padding: 18px;
+        gap: 22px;
+    }
+
+    .sidebar {
+        width: 200px;
+        min-width: 180px;
+    }
+
+    .main-header {
+        padding: 18px;
+        font-size: 20px;
+    }
+
+    .main-header img {
+        width: 160px;
+    }
+
+    .main-list {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .main-list li:last-child {
+        margin-left: 0;
+    }
+
+    .bookmarks-container {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+
+    .Quick-Stats {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+
+    @media (max-width: 600px) {
+
+    .sidebar,
+    .sidebar.collapsed {
+        width: calc(100% - 20px);
+        min-width: 0;
+        max-width: none;
+        min-height: auto;
+        height: auto;
+        padding: 12px;
+        margin: 10px;
+    }
+
+    .sidebar .b-text,
+    .sidebar.collapsed .b-text {
+        display: block;
+    }
+
+    .sidebar .nav-list span,
+    .sidebar.collapsed .nav-list span {
+        display: inline;
+    }
+
+    .sidebar .sidebar-card,
+    .sidebar.collapsed .sidebar-card {
+        display: none;
+    }
+
+    .sidebar .brand-container,
+    .sidebar.collapsed .brand-container {
+        justify-content: flex-start;
+        padding: 5px;
+        margin: 5px;
+    }
+
+    .sidebar .nav-list,
+    .sidebar.collapsed .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .sidebar .nav-item,
+    .sidebar.collapsed .nav-item {
+        width: auto;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .sidebar #brand-toggle {
+        pointer-events: none;
+        cursor: default;
+    }
+
+    .sidebar #close-toggle {
+        display: none;
+    }
+
+    .sidebar #settings {
+        margin-top: 10px;
+    }
+}
+
+    .main-home {
+        width: 100%;
+        min-height: auto;
+        padding: 12px;
+        gap: 18px;
+    }
+
+    .header-class {
+        gap: 8px;
+    }
+
+    .search-container {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+
+    #dark-light {
+        width: 40px;
+        height: 40px;
+    }
+
+    .main-header {
+        padding: 15px;
+        font-size: 16px;
+        gap: 10px;
+    }
+
+    .main-header img {
+        width: 100px;
+    }
+
+    .main-list {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .main-item {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    #add-btn {
+        padding: 9px 13px;
+        font-size: 13px;
+    }
+
+    .bookmarks-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .bookmark-card {
+        width: 100%;
+    }
+
+    .card-actions {
+        gap: 8px;
+    }
+
+    .Quick-Stats {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .stats-items {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .states-img {
+        display: none;
+    }
+
+    .modal-box {
+        width: calc(100% - 30px);
+        padding: 20px;
+    }
+
+    .toast-container {
+        right: 10px;
+        left: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .main-header img {
+        width: 75px;
+    }
+
+    .main-header {
+        font-size: 14px;
+    }
+
+    .main-item {
+        font-size: 11px;
+        padding: 7px 9px;
+    }
+
+    .card-actions button,
+    .card-actions a {
+        width: 32px;
+        height: 32px;
+    }
+
+    .stat-item strong {
+        font-size: 19px;
+    }
+}
