@@ -13,7 +13,7 @@ A responsive bookmark manager built with HTML, CSS, and vanilla JavaScript. Save
 ### Mobile — Dark Mode
 ![Save It mobile dark mode](screenshots/mobile-dark.webp)
 
-### Mobile Layout
+### Tablet Layout
 ![Save It mobile layout](screenshots/mobile-view.webp)
 
 ## Features
