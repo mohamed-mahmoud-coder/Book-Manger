@@ -2,6 +2,10 @@
 
 A responsive bookmark manager built with HTML, CSS, and vanilla JavaScript. Save It helps you save, organize, search, and revisit useful websites from one clean interface.
 
+## Live Demo
+
+Try Save It in your browser: **[Open Save It](https://mohamed-mahmoud-coder.github.io/Save-It-Bookmark-Manager/)**
+
 ## Screenshots
 
 ### Desktop — Dark Mode
@@ -13,7 +17,7 @@ A responsive bookmark manager built with HTML, CSS, and vanilla JavaScript. Save
 ### Mobile — Dark Mode
 ![Save It mobile dark mode](screenshots/mobile-dark.webp)
 
-### Tablet Layout
+### Mobile Layout
 ![Save It mobile layout](screenshots/mobile-view.webp)
 
 ## Features
